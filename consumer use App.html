@@ -1,0 +1,303 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Care Services - Book Now</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --wa: #25D366;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 40px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 24px 16px;
+            text-align: center;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+        header h1 { font-size: 1.4rem; margin-bottom: 6px; }
+        header p { font-size: 0.85rem; opacity: 0.9; }
+        .container { padding: 16px; }
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin: 16px 0 10px;
+            color: var(--primary-dark);
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .service-card {
+            background: var(--card);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .service-card.active {
+            border-color: var(--primary);
+            background: #f0fdfa;
+            box-shadow: 0 2px 8px rgba(15, 118, 110, 0.15);
+        }
+        .service-card .icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .service-card .name { font-size: 0.9rem; font-weight: 600; }
+        .service-card .price { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+        .card {
+            background: var(--card);
+            padding: 16px;
+            border-radius: 14px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-top: 14px;
+            border: 1px solid #e2e8f0;
+        }
+        .form-group { margin-bottom: 12px; }
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            background: #f8fafc;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            background: white;
+        }
+        .price-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f0fdfa;
+            border: 1px dashed var(--primary);
+            padding: 12px;
+            border-radius: 10px;
+            margin: 14px 0;
+        }
+        .price-box span { font-size: 0.9rem; font-weight: 600; color: var(--primary-dark); }
+        .price-box strong { font-size: 1.3rem; color: var(--primary); }
+        .btn-wa {
+            width: 100%;
+            background: var(--wa);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        .trust-note {
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>✨ Home Care Services</h1>
+    <p>Solar Cleaning • Car Wash • Tanki Safai</p>
+</header>
+
+<div class="container">
+    <div class="section-title">1. Service Chunein</div>
+    <div class="service-grid">
+        <div class="service-card active" onclick="selectService('Solar Cleaning', this)">
+            <div class="icon">☀️</div>
+            <div class="name">Solar Cleaning</div>
+            <div class="price">Starts ₹299</div>
+        </div>
+        <div class="service-card" onclick="selectService('Home Car Wash', this)">
+            <div class="icon">🚗</div>
+            <div class="name">Car / Bike Wash</div>
+            <div class="price">Starts ₹99</div>
+        </div>
+        <div class="service-card" onclick="selectService('Pani Tanki Safai', this)">
+            <div class="icon">💧</div>
+            <div class="name">Tanki Safai</div>
+            <div class="price">Starts ₹299</div>
+        </div>
+        <div class="service-card" onclick="selectService('Combo / Other', this)">
+            <div class="icon">🔥</div>
+            <div class="name">Combo Offers</div>
+            <div class="price">Save ₹100</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="form-group">
+            <label>2. Package / Size Chunein</label>
+            <select id="packageSelect" onchange="updatePrice()"></select>
+        </div>
+
+        <div class="price-box">
+            <span>Estimated Price:</span>
+            <strong id="displayPrice">₹299</strong>
+        </div>
+
+        <div class="section-title" style="margin-top: 4px;">3. Aapki Details</div>
+        <form id="bookingForm" onsubmit="bookViaWhatsApp(event)">
+            <div class="form-group">
+                <label>Aapka Naam</label>
+                <input type="text" id="custName" placeholder="e.g. Amit Verma" required>
+            </div>
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="tel" id="custPhone" placeholder="10-digit mobile number" required>
+            </div>
+            <div class="form-group">
+                <label>Pura Pata / Colony</label>
+                <textarea id="custAddress" rows="2" placeholder="House No., Gali, Colony" required></textarea>
+            </div>
+            <div class="form-group">
+                <label>Service Date</label>
+                <input type="date" id="serviceDate" required>
+            </div>
+            <div class="form-group">
+                <label>Time Slot</label>
+                <select id="timeSlot">
+                    <option value="Subah (7:00 AM - 10:00 AM)">Subah (7:00 AM - 10:00 AM) - Best for Solar</option>
+                    <option value="Dopahar (10:00 AM - 3:00 PM)">Dopahar (10:00 AM - 3:00 PM)</option>
+                    <option value="Sham (3:30 PM - 6:00 PM)">Sham (3:30 PM - 6:00 PM)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-wa">
+                <span>📲 Book on WhatsApp</span>
+            </button>
+        </form>
+        <div class="trust-note">
+            ✅ Pay after service (Cash / UPI) • Trained Staff
+        </div>
+    </div>
+</div>
+
+<script>
+    // APNA WHATSAPP NUMBER YAHAN DALEIN (91 ke sath)
+    const BUSINESS_WHATSAPP = "919479075373";
+
+    const services = {
+        "Solar Cleaning": [
+            { label: "1 kW - 3 kW System", price: 299 },
+            { label: "4 kW - 5 kW System", price: 399 },
+            { label: "6 kW - 10 kW System", price: 699 },
+            { label: "Monthly Plan (2 Washes / 1-5 kW)", price: 699 }
+        ],
+        "Home Car Wash": [
+            { label: "Bike / Scooty Wash", price: 99 },
+            { label: "Hatchback / Sedan Car", price: 249 },
+            { label: "SUV / Big Car", price: 349 },
+            { label: "Full Car + Interior Cleaning", price: 499 }
+        ],
+        "Pani Tanki Safai": [
+            { label: "500 Litre Overhead Tank", price: 299 },
+            { label: "1000 Litre Overhead Tank", price: 449 },
+            { label: "2000 Litre Overhead Tank", price: 699 },
+            { label: "Underground / Sump Tank", price: 899 }
+        ],
+        "Combo / Other": [
+            { label: "Solar (1-5 kW) + 1 Car Wash Combo", price: 549 },
+            { label: "Tanki (1000L) + 1 Car Wash Combo", price: 599 },
+            { label: "Custom Cleaning Request", price: 299 }
+        ]
+    };
+
+    let currentService = "Solar Cleaning";
+    document.getElementById('serviceDate').valueAsDate = new Date();
+
+    function selectService(serviceName, el) {
+        currentService = serviceName;
+        document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        loadPackages();
+    }
+
+    function loadPackages() {
+        const select = document.getElementById('packageSelect');
+        select.innerHTML = '';
+        services[currentService].forEach((pkg, idx) => {
+            const opt = document.createElement('option');
+            opt.value = idx;
+            opt.textContent = `${pkg.label} - ₹${pkg.price}`;
+            select.appendChild(opt);
+        });
+        updatePrice();
+    }
+
+    function updatePrice() {
+        const idx = document.getElementById('packageSelect').value;
+        const price = services[currentService][idx].price;
+        document.getElementById('displayPrice').textContent = `₹${price}`;
+    }
+
+    function bookViaWhatsApp(e) {
+        e.preventDefault();
+        const idx = document.getElementById('packageSelect').value;
+        const pkg = services[currentService][idx];
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const address = document.getElementById('custAddress').value;
+        const date = document.getElementById('serviceDate').value;
+        const slot = document.getElementById('timeSlot').value;
+
+        const msg = `*New Service Booking!* 🏠\n\n` +
+                    `*Service:* ${currentService}\n` +
+                    `*Package:* ${pkg.label}\n` +
+                    `*Price:* ₹${pkg.price}\n\n` +
+                    `*Date:* ${date}\n` +
+                    `*Time:* ${slot}\n\n` +
+                    `*Customer:* ${name}\n` +
+                    `*Phone:* ${phone}\n` +
+                    `*Address:* ${address}`;
+
+        const url = `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+        window.open(url, '_blank');
+    }
+
+    loadPackages();
+</script>
+
+</body>
+</html>
